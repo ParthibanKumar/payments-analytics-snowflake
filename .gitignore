@@ -1,0 +1,23 @@
+# Credentials - NEVER commit
+*.env
+.env*
+profiles.yml
+*.p8
+*.pem
+*.key
+secrets.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# OS
+.DS_Store
+Thumbs.db
