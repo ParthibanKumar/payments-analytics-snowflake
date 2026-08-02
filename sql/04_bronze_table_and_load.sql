@@ -129,10 +129,11 @@ FROM (
       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,
       $17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32)))
                                  AS RECORD_HASH
-  FROM @PAYMENTS_DB.COMMON.STG_AZ_LANDING/raw_transactions.csv
+  FROM @PAYMENTS_DB.COMMON.STG_AZ_LANDING
 )
-FILE_FORMAT = (FORMAT_NAME = PAYMENTS_DB.COMMON.FF_CSV_STD)
-ON_ERROR    = 'CONTINUE';   -- load good rows, skip bad ones, capture below.
+FILE_FORMAT = (FORMAT_NAME = PAYMENTS_DB.COMMON.FF_CSV_STD);
+-- ON_ERROR    = 'CONTINUE'
+-- FORCE = TRUE;   -- load good rows, skip bad ones, capture below.
                             -- Alternatives: ABORT_STATEMENT (all-or-nothing),
                             -- SKIP_FILE (abandon the file).
 
@@ -165,3 +166,8 @@ SELECT FILE_NAME, STATUS, ROW_COUNT, ROW_PARSED,
 FROM TABLE(INFORMATION_SCHEMA.COPY_HISTORY(
   TABLE_NAME => 'PAYMENTS_DB.BRONZE.RAW_TRANSACTIONS',
   START_TIME => DATEADD(hour, -2, CURRENT_TIMESTAMP())));
+
+
+SELECT COUNT(DISTINCT(TRANSACTION_ID)) FROM RAW_TRANSACTIONS;
+
+DELETE FROM RAW_TRANSACTIONS;

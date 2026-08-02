@@ -129,3 +129,52 @@ CREATE OR REPLACE TABLE BRANCHES (
   CONSTRAINT PK_SILVER_BRANCHES PRIMARY KEY (BRANCH_ID)
 )
 COMMENT = 'Silver: one row per branch';
+
+
+USE ROLE FR_PAYMENTS_ENGINEER;
+USE WAREHOUSE WH_PAYMENTS_DEV;
+USE SCHEMA PAYMENTS_DB.SILVER;
+
+CREATE OR REPLACE TABLE TRANSACTIONS_REJECTS (
+  -- reject metadata
+  REJECT_REASON         VARCHAR,
+  RUN_ID                VARCHAR,
+  REJECTED_TS           TIMESTAMP_NTZ,
+  -- the original Bronze row, untransformed
+  TRANSACTION_ID        VARCHAR,
+  TRANSACTION_DATETIME  VARCHAR,
+  CUSTOMER_ID           VARCHAR,
+  CUSTOMER_NAME         VARCHAR,
+  CUSTOMER_DOB          VARCHAR,
+  CUSTOMER_EMAIL        VARCHAR,
+  CUSTOMER_CITY         VARCHAR,
+  CUSTOMER_STATE        VARCHAR,
+  CUSTOMER_SEGMENT      VARCHAR,
+  ACCOUNT_ID            VARCHAR,
+  ACCOUNT_TYPE          VARCHAR,
+  ACCOUNT_OPEN_DATE     VARCHAR,
+  CARD_ID               VARCHAR,
+  CARD_TYPE             VARCHAR,
+  CARD_NETWORK          VARCHAR,
+  CARD_LAST4            VARCHAR,
+  MERCHANT_ID           VARCHAR,
+  MERCHANT_NAME         VARCHAR,
+  MERCHANT_CATEGORY     VARCHAR,
+  MCC                   VARCHAR,
+  MERCHANT_CITY         VARCHAR,
+  MERCHANT_STATE        VARCHAR,
+  BRANCH_ID             VARCHAR,
+  BRANCH_NAME           VARCHAR,
+  BRANCH_CITY           VARCHAR,
+  BRANCH_STATE          VARCHAR,
+  TRANSACTION_TYPE      VARCHAR,
+  CHANNEL               VARCHAR,
+  STATUS                VARCHAR,
+  CURRENCY              VARCHAR,
+  AMOUNT                VARCHAR,
+  SIGNED_AMOUNT         VARCHAR,
+  -- lineage carried from Bronze
+  SRC_FILE_NAME         VARCHAR,
+  SRC_FILE_ROW_NUMBER   NUMBER
+)
+COMMENT = 'Silver quarantine: rows failing business-rule validation, stored as-is';
